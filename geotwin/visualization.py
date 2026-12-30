@@ -5,9 +5,9 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
-NAVY,TEAL,AMBER,BLUE = "#142f44","#007e79","#ce602b","#3866ae"
+NAVY,TEAL,AMBER,BLUE = "#1d2630","#216638","#b2182b","#2b5c8f"
 COLORS = [AMBER,BLUE,TEAL]
-THERMAL = LinearSegmentedColormap.from_list("rock",["#143e68","#2399ae","#f8ecb1","#eb9044","#a42338"])
+THERMAL = "plasma"
 FILES = ["01_thm_validation_and_breakthrough","02_pifno_architecture_and_training",
          "03_ood_superres_and_speedup","04_closed_loop_mpc_economics",
          "05_bayesian_oed_sensor_placement","06_gradient_check_and_ablation"]
@@ -15,14 +15,14 @@ FILES = ["01_thm_validation_and_breakthrough","02_pifno_architecture_and_trainin
 
 def canvas(n,title,rows,cols,h=7,width=11,**kwargs):
     fig,axes = plt.subplots(rows,cols,figsize=(width,h),layout="constrained",**kwargs)
-    fig.suptitle(f" {n:02d}    /    {title}",ha="left",x=.015,fontsize=16,weight="bold",color=NAVY)
-    fig.get_layout_engine().set(w_pad=.11,h_pad=.11,wspace=.04,hspace=.04)
+    fig.suptitle(f"Fig. {n}. {title}",ha="center",x=.5,fontsize=13,weight="semibold",color="#111111")
+    fig.get_layout_engine().set(w_pad=.12,h_pad=.12,wspace=.05,hspace=.05)
     return fig,axes
 
 
 def style(ax,title,y="",x=""):
     ax.set(title=title,ylabel=y,xlabel=x)
-    ax.grid(axis="y",color="#dbe5ea",lw=.65)
+    ax.grid(True,ls="--",color="#cccccc",lw=.55,alpha=.7)
     ax.set_axisbelow(True)
 
 
@@ -30,16 +30,20 @@ def raster(ax,a,title,lo,hi,cmap=THERMAL):
     im = ax.imshow(a,vmin=lo,vmax=hi,cmap=cmap,interpolation="nearest")
     ax.set(xticks=[],yticks=[],title=title)
     for spine in ax.spines.values():
-        spine.set_visible(False)
+        spine.set_visible(True)
+        spine.set_edgecolor("#444444")
+        spine.set_linewidth(.7)
     return im
 
 
 def render(s,folder):
-    plt.rcParams.update({"font.size":9,"axes.spines.top":False,"axes.spines.right":False,
-        "axes.edgecolor":"#9fb4c1","axes.labelcolor":NAVY,"text.color":NAVY,
-        "axes.titlelocation":"left","axes.titleweight":"bold","axes.titlepad":10,
-        "axes.titlesize":10,"legend.frameon":False,"legend.fontsize":8,"lines.linewidth":2,
-        "xtick.color":"#465f71","ytick.color":"#465f71","savefig.dpi":s["dpi"]})
+    plt.rcParams.update({"font.family":"DejaVu Serif","font.size":9,"axes.spines.top":True,"axes.spines.right":True,
+        "axes.edgecolor":"#333333","axes.linewidth":.8,"axes.labelcolor":"#111111","text.color":"#111111",
+        "axes.titlelocation":"left","axes.titleweight":"semibold","axes.titlepad":8,
+        "axes.titlesize":9.5,"legend.frameon":True,"legend.facecolor":"white","legend.edgecolor":"#cccccc",
+        "legend.framealpha":.92,"legend.fontsize":8,"lines.linewidth":1.7,
+        "xtick.direction":"in","ytick.direction":"in","xtick.color":"#222222","ytick.color":"#222222",
+        "savefig.dpi":s["dpi"]})
     def save(fig,i):
         fig.savefig(folder/(FILES[i-1]+".png"),facecolor="white")
         plt.close(fig)
